@@ -1,42 +1,1186 @@
-<!doctype html>
-<!-- هيكل التطبيق: التنقل والصفحات والحورات؛ السلوك في app.js والمظهر في styles.css. -->
+<!DOCTYPE html>
 <html lang="ar" dir="rtl">
+
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#287653">
-<title>مُعلّمي | متابعة الطلاب</title>
-<link rel="stylesheet" href="styles.css">
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>EduPro Ultimate AI</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Tahoma;
+scroll-behavior:smooth;
+}
+
+body{
+background:#0b1120;
+color:white;
+overflow-x:hidden;
+}
+
+/* NAVBAR */
+
+.navbar{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:20px 40px;
+background:#111827;
+position:sticky;
+top:0;
+z-index:999;
+box-shadow:0 0 20px rgba(0,0,0,0.4);
+}
+
+.logo{
+font-size:30px;
+font-weight:bold;
+color:#60a5fa;
+}
+
+.nav{
+display:flex;
+gap:15px;
+flex-wrap:wrap;
+}
+
+.nav button{
+background:none;
+border:none;
+color:white;
+cursor:pointer;
+font-size:16px;
+transition:0.3s;
+}
+
+.nav button:hover{
+color:#60a5fa;
+transform:translateY(-2px);
+}
+
+/* PAGE */
+
+.page{
+display:none;
+padding:40px;
+animation:fade .4s;
+}
+
+.active{
+display:block;
+}
+
+@keyframes fade{
+from{
+opacity:0;
+transform:translateY(20px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+/* HERO */
+
+.hero{
+padding:100px 20px;
+border-radius:25px;
+text-align:center;
+background:
+linear-gradient(
+135deg,
+#2563eb,
+#1e3a8a,
+#0f172a
+);
+position:relative;
+overflow:hidden;
+}
+
+.hero h1{
+font-size:60px;
+margin-bottom:20px;
+}
+
+.hero p{
+font-size:22px;
+color:#dbeafe;
+}
+
+/* STATS */
+
+.stats{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+gap:20px;
+margin-top:40px;
+}
+
+.statCard{
+background:rgba(255,255,255,0.05);
+backdrop-filter:blur(10px);
+padding:30px;
+border-radius:20px;
+text-align:center;
+transition:0.4s;
+border:1px solid rgba(255,255,255,0.05);
+}
+
+.statCard:hover{
+transform:translateY(-10px);
+box-shadow:0 0 30px rgba(37,99,235,0.4);
+}
+
+.statCard h2{
+font-size:45px;
+color:#60a5fa;
+}
+
+/* GRID */
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+gap:25px;
+margin-top:30px;
+}
+
+/* CARD */
+
+.card{
+background:rgba(255,255,255,0.05);
+backdrop-filter:blur(10px);
+padding:20px;
+border-radius:20px;
+transition:0.4s;
+position:relative;
+overflow:hidden;
+border:1px solid rgba(255,255,255,0.05);
+}
+
+.card:hover{
+transform:translateY(-10px);
+box-shadow:0 0 30px rgba(37,99,235,0.3);
+}
+
+.card img{
+width:100%;
+height:200px;
+object-fit:cover;
+border-radius:15px;
+margin-bottom:15px;
+}
+
+.card h3{
+margin-bottom:10px;
+color:#60a5fa;
+}
+
+.card p{
+line-height:1.8;
+color:#cbd5e1;
+}
+
+/* BUTTON */
+
+.btn{
+width:100%;
+padding:14px;
+border:none;
+border-radius:12px;
+cursor:pointer;
+margin-top:10px;
+font-size:15px;
+transition:0.3s;
+}
+
+.buy{
+background:#2563eb;
+color:white;
+}
+
+.buy:hover{
+background:#1d4ed8;
+}
+
+.green{
+background:#22c55e;
+color:white;
+}
+
+.green:hover{
+background:#16a34a;
+}
+
+.red{
+background:#ef4444;
+color:white;
+}
+
+/* INPUT */
+
+input,
+textarea,
+select{
+width:100%;
+padding:14px;
+border:none;
+border-radius:12px;
+margin:10px 0;
+background:#1e293b;
+color:white;
+}
+
+textarea{
+height:120px;
+resize:none;
+}
+
+/* CART */
+
+.cartItem{
+display:flex;
+justify-content:space-between;
+align-items:center;
+background:#111827;
+padding:15px;
+margin:10px 0;
+border-radius:15px;
+}
+
+/* COMMENTS */
+
+.comment{
+background:#1e293b;
+padding:12px;
+border-radius:12px;
+margin:10px 0;
+}
+
+/* CHAT */
+
+.supportBtn{
+position:fixed;
+bottom:20px;
+left:20px;
+width:70px;
+height:70px;
+border:none;
+border-radius:50%;
+background:#2563eb;
+color:white;
+font-size:30px;
+cursor:pointer;
+z-index:999;
+}
+
+.chatBox{
+position:fixed;
+bottom:100px;
+left:20px;
+width:340px;
+height:450px;
+background:#111827;
+border-radius:20px;
+display:none;
+flex-direction:column;
+overflow:hidden;
+z-index:999;
+}
+
+.chatHeader{
+padding:15px;
+background:#2563eb;
+font-size:18px;
+font-weight:bold;
+}
+
+.chatMessages{
+flex:1;
+padding:15px;
+overflow-y:auto;
+}
+
+.msg{
+background:#1e293b;
+padding:12px;
+border-radius:12px;
+margin:10px 0;
+}
+
+.chatInput{
+display:flex;
+padding:10px;
+gap:10px;
+background:#0f172a;
+}
+
+/* DASHBOARD */
+
+.dashboardBox{
+background:#111827;
+padding:20px;
+border-radius:20px;
+margin-top:20px;
+}
+
+/* AI */
+
+.aiBox{
+background:
+linear-gradient(
+135deg,
+#1e3a8a,
+#0f172a
+);
+padding:20px;
+border-radius:20px;
+margin-top:25px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:700px){
+
+.navbar{
+flex-direction:column;
+gap:15px;
+padding:20px;
+}
+
+.hero h1{
+font-size:40px;
+}
+
+}
+
+</style>
+
 </head>
-<body><div class="app-shell">
-<aside class="sidebar"><a class="brand" href="#dashboard"><span class="brand-mark">م</span><span><b>مُعلّمي</b><small>مساحة المعلم</small></span></a><div class="side-label">القائمة الرئيسية</div><nav class="main-nav" aria-label="التنقل الرئيسي">
-<a class="nav-link active" href="#dashboard" data-page="dashboard"><span class="nav-icon">▦</span> لوحة التحكم</a><a class="nav-link" href="#students" data-page="students"><span class="nav-icon">♙</span> الطلاب <span class="nav-count" id="nav-student-count">٠</span></a><a class="nav-link" href="#classes" data-page="classes"><span class="nav-icon">▤</span> الصفوف</a><a class="nav-link" href="#calendar" data-page="calendar"><span class="nav-icon">▦</span> التقويم الدراسي</a><a class="nav-link" href="#notes" data-page="notes"><span class="nav-icon">☷</span> الملاحظات <span class="nav-dot"></span></a><a class="nav-link" href="#reports" data-page="reports"><span class="nav-icon">◷</span> التقارير</a><a class="nav-link" href="#contacts" data-page="contacts"><span class="nav-icon">♧</span> جهات الاتصال</a><a class="nav-link" href="#settings" data-page="settings"><span class="nav-icon">⚙</span> الإعدادات</a><a class="nav-link" href="#about" data-page="about"><span class="nav-icon">م</span> عن مُعلّمي</a></nav>
-<div class="side-label tools-label">أدوات المعلم</div><div class="sidebar-spacer"></div><div class="semester-card"><div class="semester-icon">١</div><div><small>المعلومات الدراسية</small><strong>ملخص الصف المحدد</strong></div><div class="semester-progress"><span></span></div><small class="progress-caption">مساحة حسابك</small></div><button class="profile"><span class="avatar teacher-avatar">م</span><span class="profile-copy"><b>المعلم</b><small>مساحة المعلم</small></span></button></aside>
-<main class="main-content"><header class="topbar"><div class="breadcrumbs"><span>الرئيسية</span><span class="crumb-sep">/</span><b id="crumb-current">لوحة التحكم</b></div><div class="top-actions"><span class="today" id="today"></span><span class="db-status" id="database-status">جارٍ الاتصال بقاعدة البيانات</span><button id="shortcut-help" type="button" aria-label="مساعدة اختصارات لوحة المفاتيح">؟</button><button class="language-toggle" id="language-toggle" type="button">English</button></div></header>
-<section class="page-view" id="dashboard-page"><div class="welcome-row"><div><div class="eyebrow"><span class="live-dot"></span> لوحة متابعة الصف اليوم</div><h1>مرحباً بك يا أستاذ</h1><p class="subheading">إليك ملخص الصف وفق السجلات الحالية.</p></div><div class="header-actions"><button class="secondary-action" id="open-attendance">تسجيل حضور الصف</button><button class="primary-button" id="add-student-btn"><span>＋</span> إضافة طالب جديد</button></div></div>
-<div class="filter-row"><div class="class-select-wrap"><span class="field-label">الصف الدراسي</span><select id="class-select" aria-label="اختر الصف"></select><span class="select-chevron">⌄</span></div><div class="term-chip"><span class="term-dot"></span> بيانات الصف</div><button class="text-button" id="manage-classes">إدارة الصفوف</button></div><div id="attendance-alerts"></div>
-<div class="stats-grid"><article class="stat-card"><div class="stat-top"><span>إجمالي الطلاب</span><span class="stat-icon purple">♙</span></div><div class="stat-value" id="stat-total">٠</div><div class="stat-foot"><span class="trend neutral">●</span> في <b id="stat-class-count">٠ صفوف</b> دراسية</div></article>
-<article class="stat-card"><div class="stat-top"><span>متوسط الدرجات</span><span class="stat-icon green">⌁</span></div><div class="stat-value"><span id="stat-average">—</span><small>/ ١٠٠</small></div><div class="stat-foot"><span class="trend neutral">من التقييمات المسجلة</span></div></article>
-<article class="stat-card"><div class="stat-top"><span>طلاب متفوقون</span><span class="stat-icon amber">★</span></div><div class="stat-value"><span id="stat-excellent">٠</span><small>طلاب</small></div><div class="stat-foot">وفق الدرجات الحالية</div></article>
-<article class="stat-card"><div class="stat-top"><span>بحاجة إلى متابعة</span><span class="stat-icon rose">♡</span></div><div class="stat-value" id="stat-followup">٠</div><div class="stat-foot"><span class="followup-note">لديهم ملاحظات جديدة</span></div><div class="stat-bubbles"><span></span><span></span><span></span></div></article></div>
-<div class="content-grid"><section class="panel students-panel"><div class="panel-header"><div><h2>الطلاب</h2><p>نظرة سريعة على أداء طلاب الصف</p></div><div class="header-actions"><label class="search-box"><span>⌕</span><input id="student-search" placeholder="ابحث عن طالب..." autocomplete="off"></label><button class="filter-button" id="filter-button">☷ <span>تصفية</span></button></div></div><div class="table-wrap"><table><thead><tr><th>الطالب</th><th>المعدل</th><th>المستوى</th><th>التقدم</th><th>النجوم</th><th></th></tr></thead><tbody id="student-rows"></tbody></table><div class="empty-state" id="empty-state" hidden>لم يتم العثور على طلاب. جرّب تغيير البحث.</div></div><div class="table-footer"><span id="results-count">عرض ٠ من ٠ طالب</span><button class="view-all" data-page="students">عرض جميع الطلاب <span>←</span></button></div></section>
-<aside class="right-column"><section class="panel progress-panel"><div class="panel-header compact"><div><h2>تقدم الصف</h2><p>متوسط الدرجات حسب تواريخ التقييم</p></div></div><div class="chart-legend"><span><i class="legend-dot current"></i> أداء الصف حسب التقييمات المسجلة</span></div><div class="chart"><div class="chart-y"><span>١٠٠</span><span>٧٥</span><span>٥٠</span><span>٢٥</span></div><div class="chart-area" id="chart-area" aria-label="رسم تقدم الصف"><div class="empty-state">أضف تقييمات لعرض تقدم الصف بمرور الوقت.</div></div></div><div class="chart-summary"><span>متوسط الصف</span><strong id="chart-average">—</strong></div></section>
-<section class="panel notes-panel"><div class="panel-header compact"><div><h2>ملاحظات حديثة</h2><p>آخر ما دوّنته عن طلابك</p></div><button class="more-link" data-page="notes">الكل</button></div><div class="notes-list" id="notes-list"></div><button class="add-note-button" id="add-note-btn"><span>＋</span> أضف ملاحظة</button></section></aside></div>
-<section class="motivation-banner"><div class="banner-symbol">★</div><div class="banner-copy"><b>التقدم يبدأ بخطوة، والاستمرار يصنع الفرق.</b><span>طلابك حصلوا على <strong id="weekly-stars">٠ نجمة</strong> إجمالاً.</span></div><button id="celebrate-btn">عرض مجموع النجوم <span>←</span></button></section></section>
-<section class="page-view secondary-page" id="students-page" hidden><div class="welcome-row"><div><div class="eyebrow">إدارة الصف الدراسي</div><h1>طلاب الصف</h1><p class="subheading">تابع بيانات الطلاب وأداءهم الدراسي.</p></div><button class="primary-button" id="add-student-btn-2">＋ إضافة طالب جديد</button></div><div class="panel all-students-panel"><div class="panel-header"><div><h2>قائمة الطلاب</h2><p>الدرجات والمعلومات الأساسية</p></div><label class="search-box"><span>⌕</span><input class="secondary-search" placeholder="ابحث عن طالب..."></label></div><div class="table-wrap"><table><thead><tr><th>الطالب</th><th>المعدل</th><th>المستوى</th><th>التقدم</th><th>النجوم</th><th></th></tr></thead><tbody id="all-student-rows"></tbody></table></div></div></section>
-<section class="page-view secondary-page" id="generic-page" hidden><div class="welcome-row"><div><div class="eyebrow">مساحة المعلم</div><h1 id="generic-title">الصفوف الدراسية</h1><p class="subheading" id="generic-description">نظّم مراحل وصفوفك الدراسية في مكان واحد.</p></div></div><div class="generic-cards" id="generic-content"></div></section>
-</main></div>
-<dialog id="shortcut-dialog"><div class="dialog-head"><div><span class="eyebrow">مساعدة</span><h2>اختصارات لوحة المفاتيح</h2></div><button class="close-button" id="close-shortcuts" aria-label="إغلاق">×</button></div><p>Ctrl/⌘ + K أو / — بحث الطلاب</p><p>N — إضافة طالب</p><p>G ثم D — لوحة التحكم</p><p>? — عرض هذه المساعدة</p><div class="dialog-actions"><button class="cancel-button" id="dismiss-shortcuts">إغلاق</button></div></dialog>
-<dialog id="attendance-dialog"><div class="dialog-head"><div><span class="eyebrow">الحضور اليومي</span><h2>تسجيل حضور الصف</h2></div><button class="close-button" id="close-attendance" aria-label="إغلاق">×</button></div><div class="attendance-batch-toolbar"><label>التاريخ<input type="date" id="batch-date"></label><button class="secondary-action" id="all-present">الكل حاضر</button></div><div id="attendance-roster" class="attendance-roster"></div><div class="dialog-actions"><button class="cancel-button" id="cancel-attendance">إلغاء</button><button class="primary-button" id="save-attendance">حفظ الحضور</button></div></dialog>
-<dialog id="student-dialog"><form method="dialog" id="student-form"><div class="dialog-head"><div><span class="eyebrow">إضافة إلى الصف</span><h2>طالب جديد</h2></div><button class="close-button" value="cancel" formnovalidate aria-label="إغلاق">×</button></div><div class="form-grid"><label class="full-field">اسم الطالب<input name="name" required placeholder="الاسم الثلاثي"></label><label>رقم الهاتف<input name="phone" inputmode="tel" placeholder="091 000 0000"></label><label>العمر<input name="age" type="number" min="5" max="25" placeholder="١٢"></label><label>الحالة الصحية<input name="health" placeholder="اختياري"></label><label class="full-field">ملاحظات أولية<textarea name="note" rows="2" placeholder="اختياري"></textarea></label></div><div class="dialog-actions"><button class="cancel-button" value="cancel" formnovalidate>إلغاء</button><button class="primary-button" value="default" id="save-student">حفظ الطالب</button></div></form></dialog>
-<dialog id="detail-dialog" class="detail-dialog"><div class="dialog-head"><div><span class="eyebrow">ملف الطالب · <span id="detail-stars"></span></span><h2 id="detail-name">بيانات الطالب</h2></div><div class="header-actions"><button class="secondary-action" id="print-student-report" type="button">طباعة التقرير</button><button class="close-button" id="close-detail" aria-label="إغلاق">×</button></div></div><section class="student-edit-card"><label>اسم الطالب<input id="profile-name"></label><label>العمر<input id="profile-age" type="number" min="5" max="25"></label><label>رقم التواصل<input id="profile-phone"></label><label>الحالة الصحية<input id="profile-health"></label><label>الصف الدراسي<select id="profile-class"></select></label><button class="secondary-action" id="save-profile">حفظ البيانات</button></section><div id="detail-content"></div><div class="dialog-actions"><button class="danger-button" id="delete-student">حذف الطالب</button><button class="cancel-button" id="close-detail-footer">إغلاق</button></div></dialog>
-<dialog id="grade-dialog"><form method="dialog" id="grade-form"><div class="dialog-head"><div><span class="eyebrow">سجل التقييم</span><h2>إضافة درجة</h2></div><button class="close-button" value="cancel" formnovalidate aria-label="إغلاق">×</button></div><div class="form-grid"><label class="full-field">اسم التقييم<input name="title" required placeholder="مثال: اختبار الفصل الأول"></label><label>نوع التقييم<select name="type"><option value="واجب">واجب</option><option value="أعمال صفية">أعمال صفية</option><option value="حضور">حضور</option><option value="مشاركة">مشاركة</option><option value="اختبار قصير ١">اختبار قصير ١</option><option value="اختبار قصير ٢">اختبار قصير ٢</option><option value="اختبار نصفي">اختبار نصفي</option><option value="اختبار نهائي">اختبار نهائي</option></select></label><label>المادة<input name="subject" required value="الرياضيات"></label><label>الدرجة المحصلة<input name="score" type="number" min="0" step="0.5" required></label><label>الدرجة القصوى<input name="max" type="number" min="1" step="0.5" required value="10"></label><label class="full-field">تاريخ التقييم<input name="date" type="date"></label></div><div class="dialog-actions"><button class="cancel-button" value="cancel" formnovalidate>إلغاء</button><button class="primary-button" value="default">حفظ الدرجة</button></div></form></dialog><input id="import-json" type="file" accept="application/json,.json" hidden><input id="import-csv" type="file" accept="text/csv,.csv" hidden><div class="toast" id="toast" role="status"></div><script src="supabase-config.js"></script><script src="cloud-storage.js"></script><script src="app.js"></script></body></html>
 
+<body>
 
+<!-- NAVBAR -->
 
+<div class="navbar">
 
+<div class="logo">
+EduPro AI
+</div>
 
+<div class="nav">
 
+<button onclick="go('home')">
+الرئيسية
+</button>
 
+<button onclick="go('courses')">
+الكورسات
+</button>
 
+<button onclick="go('cart')">
+السلة
+(<span id="cartCount">0</span>)
+</button>
 
+<button onclick="go('dashboard')">
+لوحة التحكم
+</button>
 
+<button onclick="go('login')">
+الحساب
+</button>
 
+</div>
+
+</div>
+
+<!-- HOME -->
+
+<div class="page active" id="home">
+
+<div class="hero">
+
+<h1>
+منصة EduPro التعليمية
+</h1>
+
+<p>
+تعلم البرمجة والذكاء الاصطناعي وتطوير التطبيقات
+</p>
+
+</div>
+
+<div class="stats">
+
+<div class="statCard">
+<h2 id="studentsCount">0</h2>
+<p>طالب</p>
+</div>
+
+<div class="statCard">
+<h2 id="coursesCount">0</h2>
+<p>كورس</p>
+</div>
+
+<div class="statCard">
+<h2 id="teachersCount">0</h2>
+<p>مدرب</p>
+</div>
+
+<div class="statCard">
+<h2 id="reviewsCount">0</h2>
+<p>تقييم</p>
+</div>
+
+</div>
+
+</div>
+
+<!-- COURSES -->
+
+<div class="page" id="courses">
+
+<h2>
+الكورسات
+</h2>
+
+<input
+id="search"
+placeholder="ابحث عن كورس..."
+onkeyup="searchCourses()">
+
+<div class="grid" id="courseGrid"></div>
+
+</div>
+
+<!-- COURSE DETAILS -->
+
+<div class="page" id="courseDetails">
+
+<div id="courseBox"></div>
+
+</div>
+
+<!-- CART -->
+
+<div class="page" id="cart">
+
+<h2>
+سلة الشراء
+</h2>
+
+<div id="cartBox"></div>
+
+<h2 id="total"></h2>
+
+<button class="btn green"
+onclick="checkout()">
+
+دفع الآن
+
+</button>
+
+</div>
+
+<!-- LOGIN -->
+
+<div class="page" id="login">
+
+<h2>
+تسجيل الدخول
+</h2>
+
+<input id="username"
+placeholder="اسم المستخدم">
+
+<input id="password"
+type="password"
+placeholder="كلمة المرور">
+
+<select id="role">
+
+<option value="طالب">
+طالب
+</option>
+
+<option value="معلم">
+معلم
+</option>
+
+</select>
+
+<button class="btn buy"
+onclick="login()">
+
+دخول
+
+</button>
+
+</div>
+
+<!-- DASHBOARD -->
+
+<div class="page" id="dashboard">
+
+<h2>
+لوحة التحكم
+</h2>
+
+<div class="dashboardBox">
+
+<input id="courseName"
+placeholder="اسم الكورس">
+
+<input id="courseTeacher"
+placeholder="اسم المعلم">
+
+<input id="coursePrice"
+placeholder="السعر">
+
+<input id="courseVideos"
+placeholder="عدد الفيديوهات">
+
+<input id="courseImage"
+placeholder="رابط الصورة">
+
+<textarea id="courseContent"
+placeholder="وصف الكورس"></textarea>
+
+<button class="btn green"
+onclick="addCourse()">
+
+رفع كورس
+
+</button>
+
+</div>
+
+</div>
+
+<!-- CHAT -->
+
+<button class="supportBtn"
+onclick="toggleChat()">
+
+💬
+
+</button>
+
+<div class="chatBox" id="chatBox">
+
+<div class="chatHeader">
+الدعم الفني
+</div>
+
+<div class="chatMessages"
+id="chatMessages">
+
+<div class="msg">
+مرحباً 👋 كيف يمكننا مساعدتك؟
+</div>
+
+</div>
+
+<div class="chatInput">
+
+<input id="chatInput"
+placeholder="اكتب رسالة">
+
+<button class="btn buy"
+onclick="sendMessage()">
+
+إرسال
+
+</button>
+
+</div>
+
+</div>
+
+<script>
+
+/* DATABASE */
+
+let courses =
+JSON.parse(localStorage.getItem("courses"))
+||
+[
+{
+name:"Python AI",
+teacher:"Ahmed",
+videos:120,
+price:50,
+image:"https://picsum.photos/500/300?1",
+content:"تعلم الذكاء الاصطناعي وتحليل البيانات",
+lessons:[
+"Python Basics",
+"Machine Learning",
+"Deep Learning"
+]
+},
+{
+name:"JavaScript Pro",
+teacher:"Ali",
+videos:90,
+price:40,
+image:"https://picsum.photos/500/300?2",
+content:"تعلم تطوير المواقع الحديثة",
+lessons:[
+"HTML",
+"CSS",
+"JavaScript",
+"React"
+]
+}
+];
+
+let cart =
+JSON.parse(localStorage.getItem("cart"))
+|| [];
+
+let comments =
+JSON.parse(localStorage.getItem("comments"))
+|| [];
+
+/* ROUTER */
+
+function go(page){
+
+document.querySelectorAll(".page")
+.forEach(p=>{
+p.classList.remove("active");
+});
+
+document
+.getElementById(page)
+.classList.add("active");
+
+}
+
+/* SAVE */
+
+function saveCourses(){
+
+localStorage.setItem(
+"courses",
+JSON.stringify(courses)
+);
+
+}
+
+/* RENDER COURSES */
+
+function renderCourses(list=courses){
+
+let grid =
+document.getElementById("courseGrid");
+
+grid.innerHTML = "";
+
+list.forEach((c,i)=>{
+
+grid.innerHTML += `
+
+<div class="card">
+
+<img src="${c.image}">
+
+<h3>${c.name}</h3>
+
+<p>
+المعلم: ${c.teacher}
+</p>
+
+<p>
+الفيديوهات: ${c.videos}
+</p>
+
+<p>
+السعر: ${c.price}$
+</p>
+
+<p>
+${c.content}
+</p>
+
+<button class="btn green"
+onclick="addToCart(${i})">
+
+إضافة للسلة
+
+</button>
+
+<button class="btn buy"
+onclick="openCourse(${i})">
+
+فتح الكورس
+
+</button>
+
+</div>
+
+`;
+
+});
+
+}
+
+/* SEARCH */
+
+function searchCourses(){
+
+let value =
+document.getElementById("search")
+.value
+.toLowerCase();
+
+let filtered =
+courses.filter(c=>
+c.name.toLowerCase().includes(value)
+);
+
+renderCourses(filtered);
+
+}
+
+/* OPEN COURSE */
+
+function openCourse(i){
+
+let c = courses[i];
+
+let box =
+document.getElementById("courseBox");
+
+box.innerHTML = `
+
+<div class="card">
+
+<img src="${c.image}">
+
+<h1>${c.name}</h1>
+
+<p>${c.content}</p>
+
+<h3>
+الدروس
+</h3>
+
+${c.lessons.map(x=>`
+
+<div class="comment">
+${x}
+</div>
+
+`).join("")}
+
+<h3 style="margin-top:20px;">
+التعليقات
+</h3>
+
+<input id="commentInput"
+placeholder="اكتب تعليق">
+
+<button class="btn green"
+onclick="addComment()">
+
+إضافة تعليق
+
+</button>
+
+<div id="commentsList"></div>
+
+<div style="margin-top:20px;">
+
+<h3>
+رفع فيديو
+</h3>
+
+<input type="file"
+accept="video/*">
+
+</div>
+
+<div class="aiBox">
+
+<h3>
+مساعد الذكاء الاصطناعي
+</h3>
+
+<input id="aiQuestion"
+placeholder="اسأل الذكاء الاصطناعي">
+
+<button class="btn buy"
+onclick="askAI()">
+
+إرسال
+
+</button>
+
+<p id="aiResponse"></p>
+
+</div>
+
+</div>
+
+`;
+
+renderComments();
+
+go("courseDetails");
+
+}
+
+/* ADD COURSE */
+
+function addCourse(){
+
+let newCourse = {
+
+name:
+document.getElementById("courseName").value,
+
+teacher:
+document.getElementById("courseTeacher").value,
+
+price:
+document.getElementById("coursePrice").value,
+
+videos:
+document.getElementById("courseVideos").value,
+
+image:
+document.getElementById("courseImage").value,
+
+content:
+document.getElementById("courseContent").value,
+
+lessons:[
+"الدرس الأول",
+"الدرس الثاني"
+]
+
+};
+
+courses.push(newCourse);
+
+saveCourses();
+
+renderCourses();
+
+alert("تم رفع الكورس");
+
+}
+
+/* CART */
+
+function addToCart(i){
+
+if(cart.find(x=>x.name===courses[i].name)){
+
+alert("الكورس موجود بالفعل");
+
+return;
+
+}
+
+cart.push(courses[i]);
+
+saveCart();
+
+updateCart();
+
+go("cart");
+
+}
+
+function updateCart(){
+
+let box =
+document.getElementById("cartBox");
+
+let total = 0;
+
+box.innerHTML = "";
+
+cart.forEach((c,index)=>{
+
+total += Number(c.price);
+
+box.innerHTML += `
+
+<div class="cartItem">
+
+<div>
+${c.name} - ${c.price}$
+</div>
+
+<button class="btn red"
+onclick="removeItem(${index})">
+
+حذف
+
+</button>
+
+</div>
+
+`;
+
+});
+
+document.getElementById("total")
+.innerHTML =
+"الإجمالي: " + total + "$";
+
+document.getElementById("cartCount")
+.innerHTML =
+cart.length;
+
+}
+
+function removeItem(i){
+
+cart.splice(i,1);
+
+saveCart();
+
+updateCart();
+
+}
+
+function saveCart(){
+
+localStorage.setItem(
+"cart",
+JSON.stringify(cart)
+);
+
+}
+
+/* PAYMENT */
+
+function checkout(){
+
+if(cart.length===0){
+
+alert("السلة فارغة");
+
+return;
+
+}
+
+alert("تم الدفع بنجاح ✅");
+
+cart=[];
+
+saveCart();
+
+updateCart();
+
+}
+
+/* LOGIN */
+
+function login(){
+
+let name =
+document.getElementById("username")
+.value;
+
+let role =
+document.getElementById("role")
+.value;
+
+localStorage.setItem(
+"user",
+name
+);
+
+localStorage.setItem(
+"role",
+role
+);
+
+alert(
+"مرحباً " + name +
+" (" + role + ")"
+);
+
+go("home");
+
+}
+
+/* COMMENTS */
+
+function addComment(){
+
+let input =
+document.getElementById("commentInput");
+
+if(input.value==="") return;
+
+comments.push(input.value);
+
+localStorage.setItem(
+"comments",
+JSON.stringify(comments)
+);
+
+renderComments();
+
+input.value="";
+
+}
+
+function renderComments(){
+
+let box =
+document.getElementById("commentsList");
+
+if(!box) return;
+
+box.innerHTML = "";
+
+comments.forEach(c=>{
+
+let div =
+document.createElement("div");
+
+div.className = "comment";
+
+div.textContent = c;
+
+box.appendChild(div);
+
+});
+
+}
+
+/* AI */
+
+function askAI(){
+
+let q =
+document.getElementById("aiQuestion")
+.value;
+
+let res =
+document.getElementById("aiResponse");
+
+res.innerHTML =
+"جاري التفكير...";
+
+setTimeout(()=>{
+
+if(q.includes("python")){
+
+res.innerHTML =
+"Python لغة ممتازة للذكاء الاصطناعي.";
+
+}
+else if(q.includes("html")){
+
+res.innerHTML =
+"HTML تستعمل لبناء صفحات الويب.";
+
+}
+else{
+
+res.innerHTML =
+"هذا سؤال رائع 👌";
+
+}
+
+},1200);
+
+}
+
+/* CHAT */
+
+function toggleChat(){
+
+let chat =
+document.getElementById("chatBox");
+
+chat.style.display =
+chat.style.display==="flex"
+?
+"none"
+:
+"flex";
+
+}
+
+function sendMessage(){
+
+let input =
+document.getElementById("chatInput");
+
+if(input.value==="") return;
+
+document.getElementById("chatMessages")
+.innerHTML += `
+
+<div class="msg">
+${input.value}
+</div>
+
+<div class="msg">
+شكراً لتواصلك معنا ❤️
+</div>
+
+`;
+
+input.value="";
+
+}
+
+/* COUNTER */
+
+function animateValue(id,end,speed){
+
+let obj =
+document.getElementById(id);
+
+let start = 0;
+
+let timer =
+setInterval(()=>{
+
+start++;
+
+obj.innerHTML =
+start.toLocaleString();
+
+if(start>=end){
+
+clearInterval(timer);
+
+}
+
+},speed);
+
+}
+
+animateValue("studentsCount",250000,1);
+animateValue("coursesCount",1200,2);
+animateValue("teachersCount",350,5);
+animateValue("reviewsCount",98000,1);
+
+/* INIT */
+
+renderCourses();
+updateCart();
+
+</script>
+
+</body>
+</html>
