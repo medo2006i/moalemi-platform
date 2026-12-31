@@ -1,0 +1,24 @@
+<!doctype html>
+<!-- لوحة المدير. إخفاء الصفحة ليس حماية؛ الصلاحية تُفحص داخل Edge Function. -->
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f47719">
+  <title>إدارة الحسابات | مُعلّمي</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body class="admin-body">
+  <main class="admin-shell">
+    <header class="admin-header"><a class="account-brand" href="index.html"><span class="brand-mark">م</span><span><b>مُعلّمي</b><small>إدارة المنصة</small></span></a><span class="admin-private">لوحة خاصة · يلزم تسجيل دخول المدير</span><button id="admin-signout" class="secondary-action" type="button" hidden>تسجيل الخروج</button></header>
+    <section id="admin-login" class="admin-login"><span class="eyebrow">إدارة الحسابات</span><h1>دخول المدير</h1><p>الوصول إلى القائمة والإجراءات يتطلب حساب المدير المصرّح به.</p><form id="admin-login-form"><label>البريد الإلكتروني<input name="email" type="email" autocomplete="username" required></label><label>كلمة المرور<input name="password" type="password" autocomplete="current-password" required></label><button class="primary-button" type="submit">دخول آمن</button></form><p id="admin-login-status" class="admin-status" role="status">لوحة الإدارة غير مربوطة بخدمة الحسابات حالياً.</p></section>
+    <section id="admin-dashboard" hidden>
+      <div class="admin-title-row"><div><span class="eyebrow">نظرة عامة</span><h1>الحسابات</h1><p>إدارة مستخدمي منصة مُعلّمي.</p></div><button id="admin-refresh" class="secondary-action" type="button">تحديث القائمة</button></div>
+      <div class="admin-stats"><article><span>إجمالي الحسابات</span><b id="admin-total">—</b></article><article><span>نشط خلال ٣٠ يوماً</span><b id="admin-active">—</b></article><article><span>بانتظار تأكيد البريد</span><b id="admin-unconfirmed">—</b></article></div>
+      <section class="admin-users-card"><div class="admin-table-head"><div><h2>المستخدمون</h2><p>تظهر بيانات الحساب الأساسية فقط.</p></div><label class="admin-search">بحث<input id="admin-search" type="search" placeholder="اسم أو بريد أو هاتف"></label></div><div class="admin-table-wrap"><table><thead><tr><th>المستخدم</th><th>البريد</th><th>الهاتف</th><th>الحالة</th><th>آخر نشاط</th><th>تاريخ الإنشاء</th><th></th></tr></thead><tbody id="admin-users"></tbody></table></div><p id="admin-list-status" class="admin-status" role="status"></p></section>
+    </section>
+  </main>
+  <script src="supabase-config.js"></script><script src="admin.js"></script>
+</body>
+</html>
