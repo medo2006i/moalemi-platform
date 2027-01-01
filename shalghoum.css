@@ -1,0 +1,510 @@
+﻿/* شلغوم — مساعد مُعلّمي التفاعلي بأسلوب أنمي 3D مع عمق parallax وحركات تعبيرية */
+.shalghoum-launcher {
+  position: fixed;
+  left: 18px;
+  bottom: 18px;
+  z-index: 940;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 14px 6px 6px;
+  border: 1.5px solid #f5d2b3;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #ffffff 0%, #fff4ea 100%);
+  color: #8c4009;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 12px 30px rgba(238, 118, 20, 0.22), 0 2px 6px rgba(0, 0, 0, 0.06);
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease;
+}
+[dir="ltr"] .shalghoum-launcher {
+  left: auto;
+  right: 18px;
+  padding: 6px 6px 6px 14px;
+}
+.shalghoum-launcher:hover {
+  transform: translateY(-3px) scale(1.03);
+  box-shadow: 0 16px 36px rgba(238, 118, 20, 0.3), 0 4px 10px rgba(0, 0, 0, 0.08);
+}
+.shalghoum-launcher-avatar {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 25%, #fff6ec, #ffd7b3);
+  overflow: hidden;
+  border: 2px solid #f47719;
+  flex: none;
+}
+.shalghoum-launcher-avatar img {
+  width: 118%;
+  height: 118%;
+  object-fit: cover;
+  object-position: center 12%;
+  transform: translate(-8%, 2%);
+  pointer-events: none;
+}
+.shalghoum-launcher-dot {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: #f47719;
+  border: 2px solid #fff;
+  box-shadow: 0 0 0 0 rgba(244, 119, 25, 0.5);
+  animation: shalghoum-pulse 2.2s infinite;
+}
+.shalghoum-launcher-text {
+  display: grid;
+  text-align: right;
+  line-height: 1.2;
+}
+[dir="ltr"] .shalghoum-launcher-text {
+  text-align: left;
+}
+.shalghoum-launcher-text small {
+  font-size: 10px;
+  font-weight: 500;
+  color: #a66230;
+}
+.shalghoum-launcher[hidden] {
+  display: none !important;
+}
+
+/* نافذة معتمد شلغم في وسط الشاشة */
+.shalghoum-widget {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  bottom: auto;
+  z-index: 950;
+  width: min(700px, calc(100vw - 36px));
+  max-height: calc(100vh - 36px);
+  max-height: calc(100dvh - 36px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  display: grid;
+  gap: 0;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  transform-origin: center;
+  isolation: isolate;
+  animation: shalghoum-center-in 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.shalghoum-widget::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: rgba(27, 20, 16, 0.5);
+  backdrop-filter: blur(3px);
+  pointer-events: auto;
+}
+.shalghoum-widget[hidden] {
+  display: none !important;
+}
+.shalghoum-widget > * {
+  pointer-events: auto;
+}
+
+/* مسرح العمق ثلاثي الأبعاد للشخصية */
+.shalghoum-stage-wrap {
+  position: relative;
+  height: 330px;
+  margin-bottom: -26px;
+  display: grid;
+  place-items: end center;
+  perspective: 920px;
+  z-index: 2;
+  pointer-events: none;
+}
+.shalghoum-stage {
+  --rx: 0deg;
+  --ry: 0deg;
+  position: relative;
+  width: 330px;
+  height: 330px;
+  transform-style: preserve-3d;
+  transform: rotateX(var(--rx)) rotateY(var(--ry));
+  transition: transform 0.14s ease-out;
+  pointer-events: auto;
+  cursor: grab;
+}
+.shalghoum-stage:active {
+  cursor: grabbing;
+}
+
+/* هالة ثلاثية الأبعاد خلف الشخصية تتغير حسب الحالة المزاجية */
+.shalghoum-halo {
+  position: absolute;
+  left: 50%;
+  bottom: 32px;
+  width: 242px;
+  height: 242px;
+  border-radius: 50%;
+  transform: translateX(-50%) translateZ(-34px);
+  background: radial-gradient(circle at 40% 30%, #ffe6ce 0%, rgba(244, 119, 25, 0.34) 55%, rgba(244, 119, 25, 0) 74%);
+  filter: blur(2px);
+  transition: background 0.35s ease, transform 0.35s ease;
+}
+.shalghoum-ring {
+  position: absolute;
+  left: 50%;
+  bottom: 42px;
+  width: 230px;
+  height: 230px;
+  border-radius: 50%;
+  border: 2px dashed rgba(244, 119, 25, 0.42);
+  transform: translateX(-50%) translateZ(-22px);
+  animation: shalghoum-spin 18s linear infinite;
+  transition: border-color 0.3s ease;
+}
+.shalghoum-ground-shadow {
+  position: absolute;
+  left: 50%;
+  bottom: 18px;
+  width: 190px;
+  height: 32px;
+  border-radius: 50%;
+  transform: translateX(-50%) translateZ(-18px) rotateX(68deg);
+  background: radial-gradient(ellipse at center, rgba(66, 35, 12, 0.28) 0%, rgba(66, 35, 12, 0) 72%);
+}
+
+/* الجسيمات العائمة حول الشخصية */
+.shalghoum-particles {
+  position: absolute;
+  inset: 0;
+  transform: translateZ(20px);
+  pointer-events: none;
+}
+.shalghoum-particle {
+  position: absolute;
+  font-size: 15px;
+  font-weight: 800;
+  color: #ee7614;
+  opacity: 0;
+  text-shadow: 0 3px 10px rgba(238, 118, 20, 0.3);
+  animation: shalghoum-float 3.4s ease-in-out infinite;
+}
+.shalghoum-particle.p1 { top: 26px; left: 18px; animation-delay: 0s; opacity: 0.75; }
+.shalghoum-particle.p2 { top: 52px; right: 16px; animation-delay: 0.9s; opacity: 0.7; }
+.shalghoum-particle.p3 { bottom: 68px; left: 10px; animation-delay: 1.7s; opacity: 0.65; }
+
+/* طبقة الشخصية نفسها */
+.shalghoum-figure {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  height: 322px;
+  width: auto;
+  max-width: 310px;
+  object-fit: contain;
+  transform: translateX(-50%) translateZ(4px);
+  transform-origin: center bottom;
+  filter: drop-shadow(0 16px 24px rgba(58, 30, 8, 0.26));
+  user-select: none;
+  -webkit-user-drag: none;
+  transition: opacity 0.18s ease, filter 0.25s ease;
+  animation: shalghoum-breathe 3.6s ease-in-out infinite;
+}
+
+/* شارة الحالة العائمة */
+.shalghoum-mood-pill {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  transform: translateZ(28px);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid #f5d8be;
+  background: rgba(255, 255, 255, 0.95);
+  color: #9e4b10;
+  font-size: 11px;
+  font-weight: 700;
+  box-shadow: 0 8px 18px rgba(45, 26, 10, 0.12);
+  backdrop-filter: blur(6px);
+  white-space: nowrap;
+}
+[dir="ltr"] .shalghoum-mood-pill {
+  right: auto;
+  left: -6px;
+}
+
+/* حالات المزاج والحركة */
+.shalghoum-widget[data-mood="stop"] .shalghoum-halo {
+  background: radial-gradient(circle at 40% 30%, #ffe1df 0%, rgba(220, 53, 69, 0.36) 55%, rgba(220, 53, 69, 0) 74%);
+}
+.shalghoum-widget[data-mood="stop"] .shalghoum-ring {
+  border-color: rgba(220, 53, 69, 0.55);
+  animation-duration: 6s;
+}
+.shalghoum-widget[data-mood="stop"] .shalghoum-mood-pill {
+  border-color: #f4b7bd;
+  color: #a61f2d;
+  background: #fff4f5;
+}
+.shalghoum-widget[data-mood="stop"] .shalghoum-figure {
+  animation: shalghoum-stop-alert 0.55s ease, shalghoum-breathe 3.6s ease-in-out 0.55s infinite;
+}
+
+.shalghoum-widget[data-mood="laugh"] .shalghoum-halo,
+.shalghoum-widget[data-mood="thumbsup"] .shalghoum-halo {
+  background: radial-gradient(circle at 40% 30%, #fff2c2 0%, rgba(245, 158, 11, 0.36) 55%, rgba(245, 158, 11, 0) 74%);
+}
+.shalghoum-widget[data-mood="laugh"] .shalghoum-figure {
+  animation: shalghoum-laugh-bounce 0.6s ease-in-out 2, shalghoum-breathe 3.2s ease-in-out 1.2s infinite;
+}
+.shalghoum-widget[data-mood="thumbsup"] .shalghoum-figure {
+  animation: shalghoum-hop 0.52s cubic-bezier(0.22, 1, 0.36, 1), shalghoum-breathe 3.4s ease-in-out 0.55s infinite;
+}
+.shalghoum-widget[data-mood="wave"] .shalghoum-figure {
+  animation: shalghoum-wave-tilt 0.7s ease-in-out 2, shalghoum-breathe 3.6s ease-in-out 1.4s infinite;
+}
+.shalghoum-widget[data-mood="think"] .shalghoum-halo {
+  background: radial-gradient(circle at 40% 30%, #e0ebff 0%, rgba(89, 107, 178, 0.32) 55%, rgba(89, 107, 178, 0) 74%);
+}
+.shalghoum-widget[data-mood="think"] .shalghoum-ring {
+  border-color: rgba(89, 107, 178, 0.45);
+}
+.shalghoum-widget[data-mood="think"] .shalghoum-mood-pill {
+  border-color: #cbd7f2;
+  color: #3d4f92;
+  background: #f5f8ff;
+}
+
+/* بطاقة الحوار والشرح */
+.shalghoum-card {
+  position: relative;
+  z-index: 3;
+  border-radius: 24px;
+  border: 1.5px solid #f2dac3;
+  background: rgba(255, 255, 255, 0.97);
+  backdrop-filter: blur(10px);
+  padding: 22px 24px 20px;
+  box-shadow: 0 22px 48px rgba(58, 28, 7, 0.18), 0 4px 12px rgba(0, 0, 0, 0.06);
+  display: grid;
+  gap: 15px;
+}
+.shalghoum-widget[data-mood="stop"] .shalghoum-card {
+  border-color: #f3bcc2;
+  box-shadow: 0 22px 48px rgba(166, 31, 45, 0.16), 0 4px 12px rgba(0, 0, 0, 0.06);
+}
+.shalghoum-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.shalghoum-title-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.shalghoum-step-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 52px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: #fff0e2;
+  color: #b45309;
+  font-size: 13px;
+  font-weight: 700;
+  flex: none;
+}
+.shalghoum-card-title {
+  margin: 0;
+  font-size: 21px;
+  font-weight: 800;
+  color: #2f231a;
+  line-height: 1.45;
+}
+.shalghoum-icon-actions {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex: none;
+}
+.shalghoum-icon-btn {
+  width: 44px;
+  height: 44px;
+  border: 1px solid #f0dfd0;
+  border-radius: 14px;
+  background: #fffaf5;
+  color: #7c4a25;
+  display: grid;
+  place-items: center;
+  font-size: 23px;
+  cursor: pointer;
+  padding: 0;
+  transition: background 0.18s ease, transform 0.18s ease;
+}
+.shalghoum-icon-btn:hover {
+  background: #ffeddc;
+  transform: scale(1.06);
+}
+.shalghoum-icon-btn:focus-visible,
+.shalghoum-nav-btn:focus-visible {
+  outline: 3px solid rgba(244, 119, 25, 0.45);
+  outline-offset: 3px;
+}
+.shalghoum-message {
+  margin: 0;
+  font-size: clamp(17px, 2.2vw, 20px);
+  font-weight: 500;
+  line-height: 1.95;
+  color: #382a21;
+  min-height: 120px;
+  text-wrap: pretty;
+}
+.shalghoum-progress {
+  height: 5px;
+  border-radius: 999px;
+  background: #f6e8da;
+  overflow: hidden;
+}
+.shalghoum-progress > i {
+  display: block;
+  height: 100%;
+  width: 0%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #f47719, #f59e0b);
+  transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.shalghoum-nav {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.shalghoum-nav-btn {
+  border: 1px solid #ecd8c6;
+  border-radius: 10px;
+  padding: 10px 16px;
+  min-height: 50px;
+  background: #fff;
+  color: #5c4330;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+.shalghoum-nav-btn:hover:not(:disabled) {
+  background: #fff5ec;
+}
+.shalghoum-nav-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.shalghoum-nav-btn.primary {
+  flex: 1;
+  border-color: #f47719;
+  background: linear-gradient(135deg, #ff8626, #e86708);
+  color: #fff;
+  box-shadow: 0 6px 16px rgba(238, 118, 20, 0.25);
+}
+.shalghoum-nav-btn.primary:hover:not(:disabled) {
+  background: linear-gradient(135deg, #ff7a12, #d85c04);
+}
+.shalghoum-nav-btn.ghost {
+  background: transparent;
+  border-color: transparent;
+  color: #8f725c;
+  padding-inline: 8px;
+  font-size: 14px;
+}
+
+/* إضاءة خفيفة على العنصر النشط في الشريط الجانبي أثناء الشرح */
+.nav-link.shalghoum-spotlight {
+  position: relative;
+  z-index: 900;
+  box-shadow: 0 0 0 2.5px #f47719, 0 0 20px rgba(244, 119, 25, 0.35);
+  border-radius: 10px;
+}
+
+@keyframes shalghoum-breathe {
+  0%, 100% { transform: translateX(-50%) translateZ(4px) translateY(0) scale(1); }
+  50% { transform: translateX(-50%) translateZ(4px) translateY(-4px) scale(1.015); }
+}
+@keyframes shalghoum-laugh-bounce {
+  0%, 100% { transform: translateX(-50%) translateZ(6px) translateY(0) rotate(0deg); }
+  25% { transform: translateX(-50%) translateZ(10px) translateY(-9px) rotate(-2deg); }
+  50% { transform: translateX(-50%) translateZ(6px) translateY(-2px) rotate(2deg); }
+  75% { transform: translateX(-50%) translateZ(10px) translateY(-7px) rotate(-1.5deg); }
+}
+@keyframes shalghoum-stop-alert {
+  0%, 100% { transform: translateX(-50%) translateZ(4px) translateX(0); }
+  18% { transform: translateX(-54%) translateZ(16px) scale(1.04); }
+  36% { transform: translateX(-46%) translateZ(16px) scale(1.04); }
+  54% { transform: translateX(-53%) translateZ(10px); }
+  72% { transform: translateX(-48%) translateZ(8px); }
+}
+@keyframes shalghoum-wave-tilt {
+  0%, 100% { transform: translateX(-50%) translateZ(6px) rotate(0deg); }
+  30% { transform: translateX(-50%) translateZ(10px) rotate(-2.4deg) translateY(-4px); }
+  65% { transform: translateX(-50%) translateZ(10px) rotate(2.4deg) translateY(-2px); }
+}
+@keyframes shalghoum-hop {
+  0% { transform: translateX(-50%) translateZ(4px) translateY(0) scale(1); }
+  40% { transform: translateX(-50%) translateZ(16px) translateY(-12px) scale(1.04); }
+  100% { transform: translateX(-50%) translateZ(4px) translateY(0) scale(1); }
+}
+@keyframes shalghoum-spin {
+  from { transform: translateX(-50%) translateZ(-22px) rotate(0deg); }
+  to { transform: translateX(-50%) translateZ(-22px) rotate(360deg); }
+}
+@keyframes shalghoum-float {
+  0%, 100% { transform: translateY(0) scale(0.95); }
+  50% { transform: translateY(-10px) scale(1.08); }
+}
+@keyframes shalghoum-pulse {
+  0% { box-shadow: 0 0 0 0 rgba(244, 119, 25, 0.5); }
+  70% { box-shadow: 0 0 0 7px rgba(244, 119, 25, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(244, 119, 25, 0); }
+}
+@keyframes shalghoum-center-in {
+  from { opacity: 0; transform: translate(-50%, -47%) scale(0.94); }
+  to { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+}
+
+@media (max-width: 620px) {
+  .shalghoum-launcher {
+    left: max(12px, env(safe-area-inset-left, 0px));
+    bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+    padding: 5px 11px 5px 5px;
+    font-size: 12px;
+  }
+  .shalghoum-launcher-avatar { width: 38px; height: 38px; }
+  .shalghoum-widget {
+    width: min(560px, calc(100vw - 20px));
+    max-height: calc(100vh - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px) - 20px);
+    max-height: calc(100dvh - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px) - 20px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  .shalghoum-stage-wrap { height: clamp(180px, 28dvh, 250px); margin-bottom: -16px; }
+  .shalghoum-stage { width: 250px; height: clamp(180px, 28dvh, 250px); }
+  .shalghoum-figure { height: min(240px, 28dvh); max-width: 230px; }
+  [dir="ltr"] .shalghoum-launcher { left: auto; right: max(12px, env(safe-area-inset-right, 0px)); }
+  .shalghoum-halo { width: 182px; height: 182px; }
+  .shalghoum-ring { width: 172px; height: 172px; }
+  .shalghoum-card { padding: 17px 17px 16px; gap: 13px; border-radius: 20px; }
+  .shalghoum-card-title { font-size: 18px; }
+  .shalghoum-message { font-size: 16px; line-height: 1.85; min-height: 0; }
+  .shalghoum-icon-btn { width: 42px; height: 42px; }
+  .shalghoum-nav-btn { min-height: 46px; font-size: 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .shalghoum-figure, .shalghoum-ring, .shalghoum-particle, .shalghoum-launcher-dot {
+    animation: none !important;
+  }
+}
