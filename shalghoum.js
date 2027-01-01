@@ -1,6 +1,6 @@
 /* معتمد شلغم — مساعد منصة مُعلّمي التفاعلي (أنمي 3D بعمق parallax + جولة إرشادية + صوت عربي) */
 (() => {
-  const ASSET_BASE = window.SHALGHOUM_ASSET_BASE || 'shalghoum';
+  const ASSET_BASE = window.SHALGHOUM_ASSET_BASE || '.';
   const POSES = {
     wave: `${ASSET_BASE}/wave.png`,
     explain: `${ASSET_BASE}/think.png`,
